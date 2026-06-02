@@ -162,11 +162,15 @@ try {
     Set-Row $regex 5 @("PyRegexExtract", "C3951-电视机制造", "([A-Z][0-9]{4})", 1, "'=PyRegexExtract(B5,C5,D5)", "", "提取第一个分组")
     Set-Row $regex 6 @("PyRegexExtractAll", "HTP01、HTP01、HTP02", "[A-Z]{3}[0-9]{2}", "、", "'=PyRegexExtractAll(B6,C6,D6)", "", "提取全部结果并去重")
     Set-Row $regex 7 @("PyRegexReplace", "A-01-B-02", "[0-9]+", "X", "'=PyRegexReplace(B7,C7,D7)", "", "将数字替换为 X")
+    Set-Row $regex 8 @("PyRegexExtract", "abc-c3951", "([A-Z][0-9]{4})", "groupIndex=1, ignoreCase=TRUE", "'=PyRegexExtract(B8,C8,1,TRUE)", "", "TRUE：忽略大小写，小写 c 也能匹配")
+    Set-Row $regex 9 @("PyRegexExtract", "abc-c3951", "([A-Z][0-9]{4})", "groupIndex=1, ignoreCase=FALSE", "'=PyRegexExtract(B9,C9,1,FALSE)", "", "FALSE：区分大小写，小写 c 不匹配 [A-Z]")
     $regex.Range("F5").Formula = "=PyRegexExtract(B5,C5,D5)"
     $regex.Range("F6").Formula = "=PyRegexExtractAll(B6,C6,D6)"
     $regex.Range("F7").Formula = "=PyRegexReplace(B7,C7,D7)"
+    $regex.Range("F8").Formula = "=PyRegexExtract(B8,C8,1,TRUE)"
+    $regex.Range("F9").Formula = "=PyRegexExtract(B9,C9,1,FALSE)"
     Style-Headers $regex "A4:G4"
-    $regex.Range("B5:D7").Interior.Color = Excel-Color 255 242 204
+    $regex.Range("B5:D9").Interior.Color = Excel-Color 255 242 204
     $regex.Columns.Item("A").ColumnWidth = 22
     $regex.Columns.Item("B").ColumnWidth = 30
     $regex.Columns.Item("C").ColumnWidth = 26
@@ -182,12 +186,16 @@ try {
     Set-Row $text 6 @("PyContainsAny", "养老护理服务", "医疗、护理", "'=PyContainsAny(B6,C6)", "", "命中任意关键词")
     Set-Row $text 7 @("PyContainsAll", "养老护理服务", "养老、护理", "'=PyContainsAll(B7,C7)", "", "同时命中全部关键词")
     Set-Row $text 8 @("PyDistinctCount", "A、a、B", "", "'=PyDistinctCount(B8)", "", "默认忽略大小写")
+    Set-Row $text 9 @("PyUniqueJoin", "A、a、B", "ignoreCase=TRUE", "'=PyUniqueJoin(B9,""、"",""、"",TRUE)", "", "TRUE：A 和 a 视为同一个值")
+    Set-Row $text 10 @("PyUniqueJoin", "A、a、B", "ignoreCase=FALSE", "'=PyUniqueJoin(B10,""、"",""、"",FALSE)", "", "FALSE：A 和 a 视为不同值")
     $text.Range("E5").Formula = "=PyUniqueJoin(B5)"
     $text.Range("E6").Formula = "=PyContainsAny(B6,C6)"
     $text.Range("E7").Formula = "=PyContainsAll(B7,C7)"
     $text.Range("E8").Formula = "=PyDistinctCount(B8)"
+    $text.Range("E9").Formula = '=PyUniqueJoin(B9,"、","、",TRUE)'
+    $text.Range("E10").Formula = '=PyUniqueJoin(B10,"、","、",FALSE)'
     Style-Headers $text "A4:F4"
-    $text.Range("B5:C8").Interior.Color = Excel-Color 255 242 204
+    $text.Range("B5:C10").Interior.Color = Excel-Color 255 242 204
     $text.Columns.Item("A").ColumnWidth = 22
     $text.Columns.Item("B").ColumnWidth = 30
     $text.Columns.Item("C").ColumnWidth = 24
@@ -360,6 +368,8 @@ try {
     Set-Row $modern 32 @("PyDropJoin", "数值列", "删除后 2 项", "'=PyDropJoin(B6:B10,-2,""|"")", "", "负数删除后 N 项", "", "")
     Set-Row $modern 33 @("PyGroupSumJoin", "分类和数值列", "", "'=PyGroupSumJoin(A6:A10,B6:B10,""|"",""="")", "", "按分组求和", "", "")
     Set-Row $modern 34 @("PyGroupCountJoin", "分类列", "", "'=PyGroupCountJoin(A6:A10,""|"",""="")", "", "按分组计数", "", "")
+    Set-Row $modern 35 @("PyUniqueRangeJoin", "分类列", "exactlyOnce=TRUE", "'=PyUniqueRangeJoin(A6:A10,""|"",TRUE)", "", "只保留仅出现一次的 B 和 C", "", "")
+    Set-Row $modern 36 @("PyFilterJoin", "代码=C*", "uniqueOnly=FALSE", "'=PyFilterJoin(C6:C10,C6:C10,""C*"",""|"",FALSE)", "", "FALSE：保留重复的 C3951", "", "")
     $modern.Range("E13").Formula = "=PyTextJoin(B13,TRUE,A6:A10)"
     $modern.Range("E14").Formula = '=PyTextBefore(B14,"-",2)'
     $modern.Range("E15").Formula = '=PyTextAfter(B15,"-",-1)'
@@ -382,14 +392,95 @@ try {
     $modern.Range("E32").Formula = '=PyDropJoin(B6:B10,-2,"|")'
     $modern.Range("E33").Formula = '=PyGroupSumJoin(A6:A10,B6:B10,"|","=")'
     $modern.Range("E34").Formula = '=PyGroupCountJoin(A6:A10,"|","=")'
+    $modern.Range("E35").Formula = '=PyUniqueRangeJoin(A6:A10,"|",TRUE)'
+    $modern.Range("E36").Formula = '=PyFilterJoin(C6:C10,C6:C10,"C*","|",FALSE)'
     Style-Headers $modern "A12:F12"
-    $modern.Range("B13:C34").Interior.Color = Excel-Color 255 242 204
+    $modern.Range("B13:C36").Interior.Color = Excel-Color 255 242 204
     $modern.Columns.Item("A").ColumnWidth = 28
     $modern.Columns.Item("B").ColumnWidth = 24
     $modern.Columns.Item("C").ColumnWidth = 20
     $modern.Columns.Item("D").ColumnWidth = 56
     $modern.Columns.Item("E").ColumnWidth = 28
     $modern.Columns.Item("F").ColumnWidth = 28
+
+    $parameters = Add-Sheet $workbook "参数说明"
+    Set-Title $parameters "PyExcelUdf 参数说明" "先看常见参数速查，再按函数签名确认参数顺序。方括号表示可选参数；未填写时使用默认值。" 7
+    Set-Row $parameters 4 @("类型", "适用函数", "参数", "必填", "默认值", "中文说明", "示例值")
+    Set-Row $parameters 5 @("常见参数", "多个函数", "ignoreCase", "否", "TRUE", "TRUE 表示忽略英文字母大小写，FALSE 表示区分大小写", "TRUE")
+    Set-Row $parameters 6 @("常见参数", "多个函数", "uniqueOnly", "否", "视函数而定", "TRUE 表示去重并保留首次出现顺序，FALSE 表示保留重复项", "TRUE")
+    Set-Row $parameters 7 @("常见参数", "PyUniqueRangeJoin / PyUniqueRangeItem", "exactlyOnce", "否", "FALSE", "TRUE 表示只保留仅出现一次的值，FALSE 表示普通去重", "TRUE")
+    Set-Row $parameters 8 @("常见参数", "PyRegexReplace", "replaceAll", "否", "TRUE", "TRUE 表示替换全部命中项，FALSE 表示只替换第一个命中项", "FALSE")
+    Set-Row $parameters 9 @("常见参数", "PySortJoin", "descending", "否", "FALSE", "TRUE 表示降序，FALSE 表示升序", "TRUE")
+    Set-Row $parameters 10 @("常见参数", "文本拆分与查找函数", "ifNotFound", "否", "空文本", "查无结果或分隔符未找到时返回的文本", """未找到""")
+    Set-Row $parameters 11 @("常见参数", "多个函数", "delimiter", "否", "、", "拆分或拼接使用的分隔符；可改为竖线、逗号等", """|""")
+    Set-Row $parameters 12 @("常见参数", "Item / NthMatch 函数", "itemIndex", "是", "", "返回第几项，从 1 开始；部分文本拆分函数支持负数倒序", "2")
+    Set-Row $parameters 13 @("常见参数", "正则提取函数", "groupIndex", "否", "0", "0 返回完整匹配；1 返回第一个括号分组；2 返回第二个括号分组", "1")
+    Set-Row $parameters 14 @("常见参数", "PyTextBefore / PyTextAfter", "instanceNum", "否", "1", "指定第几个分隔符；负数表示从文本末尾倒序计数", "-1")
+    Set-Row $parameters 15 @("常见参数", "PyTakeJoin / PyDropJoin", "count", "是", "", "正数表示从开头取或删；负数表示从末尾取或删", "-3")
+    Style-Headers $parameters "A4:G4"
+
+    Set-Row $parameters 17 @("分类", "函数", "完整签名", "重点参数说明", "", "", "")
+    $parameterRows = @(
+        @("正则", "PyRegexExtract", "text, pattern, [groupIndex], [ignoreCase]", "groupIndex 控制返回完整匹配还是括号分组；ignoreCase 控制大小写"),
+        @("正则", "PyRegexExtractAll", "text, pattern, [delimiter], [groupIndex], [uniqueOnly], [ignoreCase]", "delimiter 控制拼接；uniqueOnly 控制去重"),
+        @("正则", "PyRegexReplace", "text, pattern, replacement, [replaceAll], [ignoreCase]", "replaceAll=FALSE 时只替换第一个命中项"),
+        @("文本", "PyUniqueJoin", "text, [inputDelimiter], [outputDelimiter], [ignoreCase]", "可分别指定输入与输出分隔符"),
+        @("文本", "PyContainsAny", "text, terms, [delimiter], [ignoreCase]", "terms 中任意关键词命中即返回 TRUE"),
+        @("文本", "PyContainsAll", "text, terms, [delimiter], [ignoreCase]", "terms 中全部关键词命中才返回 TRUE"),
+        @("文本", "PyDistinctCount", "text, [delimiter], [ignoreCase]", "统计去重后的非空项目数"),
+        @("集合", "PySetIntersection", "leftText, rightText, [delimiter], [outputDelimiter], [ignoreCase]", "返回左右两侧共同存在的值"),
+        @("集合", "PySetDifference", "leftText, rightText, [delimiter], [outputDelimiter], [ignoreCase]", "返回左侧存在但右侧不存在的值"),
+        @("查找", "PyLookupJoin", "lookupValue, lookupRange, returnRange, [outputDelimiter], [uniqueOnly], [ignoreCase]", "一对多查找后拼接结果"),
+        @("通用", "PyNormalizeList", "text, [inputSeparators], [outputDelimiter], [uniqueOnly], [ignoreCase]", "统一多种分隔符后清理和去重"),
+        @("通用", "PyExtractCodes", "text, [pattern], [delimiter], [uniqueOnly]", "默认提取 2 至 4 个字母加 2 至 6 个数字"),
+        @("通用", "PyMatchTerms", "text, terms, [delimiter], [outputDelimiter], [ignoreCase]", "返回实际命中的关键词文本"),
+        @("通用", "PyGroupMatchCount", "text, groups, [groupDelimiter], [termDelimiter], [ignoreCase]", "组间与组内分隔符可以分别配置"),
+        @("通用", "PyJoinRange", "values, [outputDelimiter], [uniqueOnly], [ignoreCase]", "拼接区域中的非空单元格"),
+        @("通用", "PyConvertAmountUnit", "value, sourceUnit, targetUnit", "仅支持元、万元和亿元"),
+        @("企业规模", "PyPrefixLookup", "value, prefixRange, returnRange, [defaultValue], [ignoreCase]", "选择最长匹配前缀；可配置 DEFAULT 行"),
+        @("企业规模", "PyThresholdMatch", "value, thresholdText", "判断数值是否满足阈值表达式"),
+        @("企业规模", "PyThresholdLower", "thresholdText", "提取阈值下限，没有下限时返回空文本"),
+        @("企业规模", "PyThresholdUpper", "thresholdText", "提取阈值上限，没有上限时返回空文本"),
+        @("企业规模", "PyNormalizeByMap", "value, lookupRange, returnRange, [defaultValue], [ignoreCase]", "精确映射标签；未命中时可保留原值或返回默认值"),
+        @("企业规模", "PyClassifyEnterprise", "category, employees, revenue, assets, standardRange", "标准区域使用六列结构：类别、指标、大型、中型、小型、微型"),
+        @("现代兼容", "PyTextJoin", "delimiter, ignoreEmpty, values", "ignoreEmpty=TRUE 时跳过空单元格"),
+        @("现代兼容", "PyTextBefore", "text, delimiter, [instanceNum], [ifNotFound]", "instanceNum 支持负数倒序"),
+        @("现代兼容", "PyTextAfter", "text, delimiter, [instanceNum], [ifNotFound]", "instanceNum 支持负数倒序"),
+        @("现代兼容", "PyTextSplitItem", "text, delimiter, itemIndex, [ifNotFound]", "itemIndex 从 1 开始，也支持负数倒序"),
+        @("现代兼容", "PyXLookup", "value, lookupRange, returnRange, [ifNotFound], [ignoreCase]", "精确查找，可向左返回"),
+        @("现代兼容", "PyMaxIfs", "valueRange, criteriaRange1, criteria1, [criteriaRange2], [criteria2]", "支持第二组可选条件"),
+        @("现代兼容", "PyMinIfs", "valueRange, criteriaRange1, criteria1, [criteriaRange2], [criteria2]", "支持第二组可选条件"),
+        @("现代兼容", "PyUniqueRangeJoin", "values, [delimiter], [exactlyOnce], [ignoreCase]", "exactlyOnce=TRUE 时只保留仅出现一次的值"),
+        @("现代兼容", "PyUniqueRangeItem", "values, itemIndex, [exactlyOnce], [ignoreCase]", "返回去重结果中的第 N 项"),
+        @("现代兼容", "PyFilterJoin", "returnRange, criteriaRange, criteria, [delimiter], [uniqueOnly], [ignoreCase]", "criteria 支持比较符和通配符"),
+        @("现代兼容", "PySortJoin", "values, [delimiter], [descending], [uniqueOnly], [ignoreCase]", "descending=TRUE 时降序"),
+        @("现代兼容", "PyNthMatch", "returnRange, criteriaRange, criteria, itemIndex, [ignoreCase]", "返回满足条件的第 N 个结果"),
+        @("现代兼容", "PyCountUnique", "values, [ignoreCase]", "统计区域中的不同非空值"),
+        @("现代兼容", "PyCountExactlyOnce", "values, [ignoreCase]", "统计仅出现一次的非空值"),
+        @("现代兼容", "PyRegexTest", "text, pattern, [ignoreCase]", "判断文本是否命中正则表达式"),
+        @("现代兼容", "PyTextContains", "text, searchText, [ignoreCase]", "判断是否包含指定文本"),
+        @("现代兼容", "PyTextStartsWith", "text, prefix, [ignoreCase]", "判断是否以指定文本开头"),
+        @("现代兼容", "PyTextEndsWith", "text, suffix, [ignoreCase]", "判断是否以指定文本结尾"),
+        @("现代兼容", "PyTakeJoin", "values, count, [delimiter]", "count 正数取前 N 项，负数取后 N 项"),
+        @("现代兼容", "PyDropJoin", "values, count, [delimiter]", "count 正数删前 N 项，负数删后 N 项"),
+        @("现代兼容", "PyGroupSumJoin", "groupRange, valueRange, [itemDelimiter], [pairDelimiter]", "分组求和并拼接"),
+        @("现代兼容", "PyGroupCountJoin", "groupRange, [itemDelimiter], [pairDelimiter]", "分组计数并拼接")
+    )
+    $parameterRow = 18
+    foreach ($parameterDefinition in $parameterRows) {
+        Set-Row $parameters $parameterRow $parameterDefinition
+        $parameterRow++
+    }
+    Style-Headers $parameters "A17:D17"
+    $parameters.Range("A5:G15").WrapText = $true
+    $parameters.Range("A18:D61").WrapText = $true
+    $parameters.Columns.Item("A").ColumnWidth = 14
+    $parameters.Columns.Item("B").ColumnWidth = 28
+    $parameters.Columns.Item("C").ColumnWidth = 72
+    $parameters.Columns.Item("D").ColumnWidth = 72
+    $parameters.Columns.Item("E").ColumnWidth = 16
+    $parameters.Columns.Item("F").ColumnWidth = 72
+    $parameters.Columns.Item("G").ColumnWidth = 18
 
     $install = Add-Sheet $workbook "安装说明"
     Set-Title $install "安装与使用" "安装加载项后，普通工作簿即可直接使用 PyExcelUdf 函数。" 4

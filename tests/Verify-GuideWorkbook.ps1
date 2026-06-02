@@ -33,12 +33,14 @@ $lookupSheet = From-CodePoints "67E5,627E,793A,4F8B"
 $utilitySheet = From-CodePoints "901A,7528,793A,4F8B"
 $enterpriseSheet = From-CodePoints "4F01,4E1A,89C4,6A21,793A,4F8B"
 $modernSheet = From-CodePoints "73B0,4EE3,51FD,6570,793A,4F8B"
+$parameterSheet = From-CodePoints "53C2,6570,8BF4,660E"
 $installSheet = From-CodePoints "5B89,88C5,8BF4,660E"
 $guideTitle = "PyExcelUdf " + (From-CodePoints "51FD,6570,4F7F,7528,6307,5357")
 $regexTitle = From-CodePoints "6B63,5219,51FD,6570,793A,4F8B"
 $utilityTitle = From-CodePoints "901A,7528,51FD,6570,793A,4F8B"
 $enterpriseTitle = From-CodePoints "4F01,4E1A,89C4,6A21,914D,7F6E,9A71,52A8,793A,4F8B"
 $modernTitle = "Excel 2010 " + (From-CodePoints "73B0,4EE3,51FD,6570,517C,5BB9,793A,4F8B")
+$parameterTitle = "PyExcelUdf " + (From-CodePoints "53C2,6570,8BF4,660E")
 $installTitle = From-CodePoints "5B89,88C5,4E0E,4F7F,7528"
 $guidePath = Join-Path $root ("dist\PyExcelUdf" + $usageGuide + ".xlsx")
 $addinPath = Join-Path $root "dist\PyExcelUdf.xlam"
@@ -63,13 +65,14 @@ try {
     foreach ($sheet in $workbook.Worksheets) {
         $sheetNames += $sheet.Name
     }
-    Assert-Equal ($sheetNames -join "|") "$catalogSheet|$regexSheet|$textSheet|$setSheet|$lookupSheet|$utilitySheet|$enterpriseSheet|$modernSheet|$installSheet" "Guide sheet inventory failed."
+    Assert-Equal ($sheetNames -join "|") "$catalogSheet|$regexSheet|$textSheet|$setSheet|$lookupSheet|$utilitySheet|$enterpriseSheet|$modernSheet|$parameterSheet|$installSheet" "Guide sheet inventory failed."
     Assert-Equal $workbook.Worksheets.Item($catalogSheet).Range("A1").Value2 $guideTitle "Guide title failed."
     Assert-Equal $workbook.Worksheets.Item($catalogSheet).Range("B5").Value2 "PyRegexExtract" "Function catalog failed."
     Assert-Equal $workbook.Worksheets.Item($regexSheet).Range("A1").Value2 $regexTitle "Regex example sheet failed."
     Assert-Equal $workbook.Worksheets.Item($utilitySheet).Range("A1").Value2 $utilityTitle "Utility example sheet failed."
     Assert-Equal $workbook.Worksheets.Item($enterpriseSheet).Range("A1").Value2 $enterpriseTitle "Enterprise example sheet failed."
     Assert-Equal $workbook.Worksheets.Item($modernSheet).Range("A1").Value2 $modernTitle "Modern example sheet failed."
+    Assert-Equal $workbook.Worksheets.Item($parameterSheet).Range("A1").Value2 $parameterTitle "Parameter guide sheet failed."
     Assert-Equal $workbook.Worksheets.Item($installSheet).Range("A1").Value2 $installTitle "Install sheet failed."
     $separator = [string][char]0x3001
     Assert-Equal $workbook.Worksheets.Item($regexSheet).Range("F5").Value2 "C3951" "Regex guide formula failed."
@@ -96,6 +99,10 @@ try {
     Assert-Equal $workbook.Worksheets.Item($modernSheet).Range("E32").Value2 "10|30|20" "Drop-join guide formula failed."
     Assert-Equal $workbook.Worksheets.Item($modernSheet).Range("E33").Value2 "A=50|B=20|C=5" "Group-sum guide formula failed."
     Assert-Equal $workbook.Worksheets.Item($modernSheet).Range("E34").Value2 "A=2|B=1|C=1" "Group-count guide formula failed."
+    Assert-Equal $workbook.Worksheets.Item($regexSheet).Range("F8").Value2 "c3951" "Regex ignore-case TRUE guide formula failed."
+    Assert-Equal $workbook.Worksheets.Item($regexSheet).Range("F9").Value2 "" "Regex ignore-case FALSE guide formula failed."
+    Assert-Equal $workbook.Worksheets.Item($parameterSheet).Range("C5").Value2 "ignoreCase" "Common parameter guide failed."
+    Assert-Equal $workbook.Worksheets.Item($parameterSheet).Range("F5").Value2 (From-CodePoints "0054,0052,0055,0045,0020,8868,793A,5FFD,7565,82F1,6587,5B57,6BCD,5927,5C0F,5199,FF0C,0046,0041,004C,0053,0045,0020,8868,793A,533A,5206,5927,5C0F,5199") "ignoreCase description failed."
 }
 finally {
     if ($workbook -ne $null) {

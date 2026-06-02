@@ -124,6 +124,8 @@ Public Sub ShowRegexExtractHelp()
     ShowHelp "PyRegexExtract", _
         "用途：提取第一个正则匹配结果或指定分组。" & vbCrLf & _
         "语法：PyRegexExtract(text, pattern, [groupIndex], [ignoreCase])" & vbCrLf & _
+        "参数：groupIndex=0 返回完整匹配，groupIndex=1 返回第一个括号分组。" & vbCrLf & _
+        "参数：ignoreCase=TRUE 忽略英文字母大小写，FALSE 区分大小写。" & vbCrLf & _
         "示例：=PyRegexExtract(O3,""([A-Z][0-9]{4})"",1)"
 End Sub
 
@@ -131,6 +133,8 @@ Public Sub ShowRegexExtractAllHelp()
     ShowHelp "PyRegexExtractAll", _
         "用途：提取全部正则匹配结果，并按需去重后拼接。" & vbCrLf & _
         "语法：PyRegexExtractAll(text, pattern, [delimiter], [groupIndex], [uniqueOnly], [ignoreCase])" & vbCrLf & _
+        "参数：uniqueOnly=TRUE 去重，FALSE 保留重复项。" & vbCrLf & _
+        "参数：ignoreCase=TRUE 忽略英文字母大小写，FALSE 区分大小写。" & vbCrLf & _
         "示例：=PyRegexExtractAll(Q3,""[A-Z]{2,4}[0-9]{2,6}"")"
 End Sub
 
@@ -138,6 +142,8 @@ Public Sub ShowRegexReplaceHelp()
     ShowHelp "PyRegexReplace", _
         "用途：使用正则表达式替换文本。" & vbCrLf & _
         "语法：PyRegexReplace(text, pattern, replacement, [replaceAll], [ignoreCase])" & vbCrLf & _
+        "参数：replaceAll=TRUE 替换全部命中项，FALSE 只替换第一个。" & vbCrLf & _
+        "参数：ignoreCase=TRUE 忽略英文字母大小写，FALSE 区分大小写。" & vbCrLf & _
         "示例：=PyRegexReplace(A3,""\s+"","" "")"
 End Sub
 
